@@ -81,6 +81,8 @@
   </nav>
 
   <div class="sidebar-bottom d-flex flex-wrap align-items-center w-100">
+    {% comment %} Disable buttons for switching themes. {% endcomment %}
+    {% comment %}
     {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
       {%- capture icon_system -%}
         <i class="fa-solid fa-display" data-theme-mode="system"></i>
@@ -132,6 +134,7 @@
         <span class="icon-border"></span>
       {% endif %}
     {% endunless %}
+    {% endcomment %}
 
     {% for entry in site.data.contact %}
       {%- assign url = null -%}
